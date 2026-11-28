@@ -1,4 +1,6 @@
 # CHANGES
+# v0.3 2026-11-28
+#   - make endstop visibility configurable; keep sensors internal by default
 # v0.2 2026-07-07
 #   - fixed stop_action to only trigger relay on manual stop (when both endstops are OFF)
 #   - added on_state lambda actions to binary_sensors for manual cover state synchronization
@@ -21,6 +23,7 @@ substitutions:
   garaz_ovladanie_open_endstop_invered: "True"
   garaz_ovladanie_open_endstop_pullup: INPUT_PULLUP
   garaz_ovladanie_reed_switch_debounce_time: 500ms # debounce time for the reed switch
+  garaz_ovladanie_endstops_internal: "True" # devices may override to expose reed states
 
 cover:
   - platform: endstop
@@ -47,7 +50,9 @@ cover:
 binary_sensor:
   # Reed switch - garáž ZATVORENÁ
   - platform: gpio
-    internal: True
+    name: "Close Endstop"
+    entity_category: diagnostic
+    internal: ${garaz_ovladanie_endstops_internal}
     pin:
       number: $garaz_ovladanie_close_endstop_pin
       mode: $garaz_ovladanie_close_endstop_pullup
@@ -68,7 +73,9 @@ binary_sensor:
 
   # Reed switch - garáž OTVORENÁ
   - platform: gpio
-    internal: True
+    name: "Open Endstop"
+    entity_category: diagnostic
+    internal: ${garaz_ovladanie_endstops_internal}
     pin:
       number: $garaz_ovladanie_open_endstop_pin
       mode: $garaz_ovladanie_open_endstop_pullup

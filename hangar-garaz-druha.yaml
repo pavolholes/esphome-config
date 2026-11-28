@@ -1,4 +1,6 @@
 # CHANGES
+# 0.15 2026-11-28
+#   - expose close and open reed endstop states in Home Assistant
 # 0.14 2026-09-06
 #   - remove BLE proxy to lower internal temp (80.9C in waterproof box above motor)
 # 0.13 2026-09-06
@@ -33,7 +35,7 @@ substitutions:
   friendly_name: Hangar Garaz Druha
   room: Hangar
   project_name: pavolholes.${friendly_name}
-  project_version: "0.14"
+  project_version: "0.15"
   device_type: ESP32-C3-super-mini
   
   button_pin: GPIO1
@@ -48,6 +50,7 @@ substitutions:
   garaz_ovladanie_close_endstop_invered: "False" # brown reed switch is Normally Open - per user test close zopnuty OFF is correct with False
   garaz_ovladanie_open_endstop_pin: GPIO06 # gpio pin for close reed switch  (GPIO20 doesn't work)
   garaz_ovladanie_open_endstop_invered: "False" # brown reed switch is Normally Open - per user test open rozopnuty ON is correct with False
+  garaz_ovladanie_endstops_internal: "False" # expose reed states in Home Assistant
 
 packages:
   # higher in the list is higher priority (can overwrite values from includes below)

@@ -1,4 +1,6 @@
 # CHANGES
+# 0.2 2026-11-28
+#   - expose close and open reed endstop states in Home Assistant
 # 0.1 2026-04-15
 #   - initial version
 
@@ -7,7 +9,7 @@ substitutions:
   friendly_name: Hangar Garaz Prva
   room: Hangar
   project_name: pavolholes.${friendly_name}
-  project_version: "0.1"
+  project_version: "0.2"
   device_type: ESP32-C3-super-mini
   
   button_pin: GPIO1
@@ -20,6 +22,7 @@ substitutions:
   garaz_ovladanie_relay_pin_auto: GPIO10 # gpio pin that trigger the door opening/closing/stop
   garaz_ovladanie_close_endstop_pin: GPIO20 # gpio pin for close reed switch
   garaz_ovladanie_open_endstop_pin: GPIO21 # gpio pin for close reed switch
+  garaz_ovladanie_endstops_internal: "False" # expose reed states in Home Assistant
 
 packages:
   # higher in the list is higher priority (can overwrite values from includes below)
