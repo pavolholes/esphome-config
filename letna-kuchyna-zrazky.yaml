@@ -21,5 +21,43 @@ binary_sensor:
     name: Senzor Kvapiek
     pin:
       number: D7
+      allow_other_uses: true
       inverted: true
       mode: INPUT_PULLUP
+
+# Rain-gauge history (2026-11-30): pulse counting and daily accumulation moved
+# to ESPHome while keeping the D7 contact entity and 0.30303 mm/tip calibration.
+sensor:
+  - platform: pulse_counter
+    name: "Rainfall Intensity"
+    id: rain_intensity
+    pin:
+      number: D7
+      allow_other_uses: true
+      mode: INPUT_PULLUP
+    unit_of_measurement: "mm/h"
+    icon: mdi:weather-rainy
+    state_class: measurement
+    count_mode:
+      rising_edge: DISABLE
+      falling_edge: INCREMENT
+    # Mechanical reed-switch debounce; ESP8266 supports filters longer than 13us.
+    internal_filter: 13ms
+    update_interval: 60s
+    filters:
+      - multiply: 0.30303 # Preserve the existing HA calibration: mm per tip
+      - multiply: 60 # pulse_counter reports pulses/min; publish mm/h
+    accuracy_decimals: 1
+
+  - platform: total_daily_energy
+    name: "Total Daily Rain"
+    id: rain_daily_total
+    power_id: rain_intensity
+    unit_of_measurement: "mm"
+    # total_daily_energy defaults to energy; this is a rainfall depth instead.
+    device_class: ""
+    icon: mdi:weather-rainy
+    state_class: total_increasing
+    method: right
+    restore: true
+    accuracy_decimals: 1
