@@ -49,6 +49,9 @@ touchscreen:
             - lambda: |-
                 id(main_lcd).set_brightness(255);
             # - light.turn_on: main_lcd_backlight
+          else:
+            - logger.log: "LVGL next page via touch"
+            - lvgl.page.next:
 
 display:
   - platform: qspi_dbi
@@ -58,7 +61,7 @@ display:
       height: 240
       width: 536
     transform:
-      mirror_x: true
+      mirror_y: true
       swap_xy: true
     color_order: rgb
     brightness: 255
@@ -88,14 +91,24 @@ light:
 binary_sensor:
   - platform: gpio
     name: "Button Bottom"
-    pin: 
+    id: button_bottom
+    pin:
       number: GPIO0
       inverted: true
     internal: false
-    on_click: 
+    on_click:
       then:
-        lambda: |-          
-          id(main_lcd).set_brightness(0);
+        - if:
+            condition: lvgl.is_paused
+            then:
+              - logger.log: "LVGL resuming via button"
+              - lvgl.resume:
+              - lvgl.widget.redraw:
+              - lambda: |-
+                  id(main_lcd).set_brightness(255);
+            else:
+              - logger.log: "LVGL next page via button"
+              - lvgl.page.next:
 
   - platform: gpio
     name: "Display Touch"
@@ -107,8 +120,41 @@ binary_sensor:
     on_click: 
       then:
         lambda: |-
-          id(main_lcd).turn_on();
           id(main_lcd).set_brightness(255);
+
+  - platform: homeassistant
+    name: "Hall Motion State"
+    id: hallway_motion
+    entity_id: binary_sensor.predsien_pohybovy_senzor_occupancy
+    internal: true
+
+button:
+  - platform: template
+    name: "Display Wake"
+    id: display_wake
+    on_press:
+      - lambda: |-
+          id(main_lcd).set_brightness(255);
+      - if:
+          condition:
+            lvgl.is_paused:
+          then:
+            - lvgl.resume:
+            - lvgl.widget.redraw:
+
+  - platform: template
+    name: "Display Sleep"
+    id: display_sleep
+    on_press:
+      - lambda: |-
+          id(main_lcd).set_brightness(0);
+      - if:
+          condition:
+            lvgl.is_paused:
+          then:
+            - logger.log: "LVGL already paused"
+          else:
+            - lvgl.pause:
 
 number:
   - platform: template
@@ -116,10 +162,10 @@ number:
     optimistic: true
     id: display_timeout
     unit_of_measurement: "s"
-    initial_value: 45
+    initial_value: 300
     restore_value: true
     min_value: 10
-    max_value: 180
+    max_value: 600
     step: 5
     mode: box
 
@@ -128,11 +174,14 @@ lvgl:
     on_idle:
       timeout: !lambda "return (id(display_timeout).state * 1000);"
       then:
-        - logger.log: "LVGL is idle"
-        - lambda: |-
-            id(main_lcd).set_brightness(0);
-        # - light.turn_off: main_lcd_backlight
-        - lvgl.pause:
+        - if:
+            condition:
+              binary_sensor.is_off: hallway_motion
+            then:
+              - logger.log: "LVGL is idle with no hallway motion"
+              - lambda: |-
+                  id(main_lcd).set_brightness(0);
+              - lvgl.pause:
 
 # binary_sensor:
 #   # Button to cycle through pages on the display

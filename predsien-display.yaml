@@ -3,8 +3,8 @@ substitutions:
   friendly_name: Predsien Display
   room: Predsien
   project_name: pavolholes.${friendly_name}
-  project_version: "0.5"
-  device_type: LILYGO T-Display S3 AMOLED Touch v0.5
+  project_version: "0.9"
+  device_type: LILYGO T-Display S3 AMOLED Touch v0.9
 
 packages:
   # higher in the list is higher priority (can overwrite values from includes below)
@@ -27,28 +27,30 @@ lvgl:
       widgets:
         - obj:
             align: CENTER
-            width: 524
-            height: 228
-            pad_all: 8
+            width: 536
+            height: 240
+            pad_all: 0
             bg_color: 0x000000
+            bg_opa: COVER
             border_width: 0
             border_color: 0x000000
             outline_width: 0
             scrollbar_mode: "off"
+            radius: 0
             layout:
               pad_column: 0
               type: GRID
-              grid_rows: [FR(22), FR(39), FR(39)]
-              grid_columns: [FR(26), FR(8), FR(28), FR(8), FR(30)]
+              grid_rows: [FR(18), FR(18), FR(14), FR(14), FR(14), FR(22)]
+              grid_columns: [FR(18), FR(18), FR(16), FR(16), FR(16), FR(16)]
             widgets:
               - label:
                   text: "\U000F14E4"
                   id: lbl_weather_forecast_condition_icon
-                  text_font: icons_100
-                  text_color: 0xFFFFFF
+                  text_font: icons_80
+                  text_color: 0xFFD60A
                   text_align: CENTER
                   grid_cell_row_pos: 0
-                  grid_cell_row_span: 3
+                  grid_cell_row_span: 2
                   grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
@@ -56,125 +58,368 @@ lvgl:
               - label:
                   text: "Unknown"
                   id: lbl_weather_forecast_condition_name
-                  text_font: sans_34_bold
-                  text_color: 0xFFFFFF
-                  text_align: CENTER
-                  grid_cell_row_pos: 0
-                  grid_cell_column_pos: 1
-                  grid_cell_column_span: 4
-                  grid_cell_x_align: CENTER
-                  grid_cell_y_align: CENTER
-
-              - label:
-                  text: "\U000F050F"
-                  text_font: icons_40
+                  text_font: sans_20
                   text_color: 0xFFFFFF
                   text_align: CENTER
                   grid_cell_row_pos: 1
                   grid_cell_column_pos: 1
+                  grid_cell_column_span: 1
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
               - label:
                   text: "--.-°C"
                   id: lbl_weather_outdnoor_now
-                  text_font: sans_34_bold
+                  text_font: sans_26_bold
                   text_color: 0xFFFFFF
                   text_align: LEFT
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 2
+                  grid_cell_row_pos: 0
+                  grid_cell_column_pos: 1
                   grid_cell_x_align: START
                   grid_cell_y_align: CENTER
 
               - label:
-                  text: "\U000F10C2"
-                  text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text: "\U000F005D"
+                  text_font: icons_26
+                  text_color: 0xFF9F0A
                   text_align: CENTER
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 3
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
               - label:
                   text: "--.-°C"
                   id: lbl_weather_forecast_temphi
-                  text_font: sans_34_bold
-                  text_color: 0xFFFFFF
+                  text_font: sans_20
+                  text_color: 0xFF9F0A
                   text_align: LEFT
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 4
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 1
                   grid_cell_x_align: START
                   grid_cell_y_align: CENTER
 
               - label:
                   text: "\U000F0004"
-                  text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text_font: icons_26
+                  text_color: 0x30D158
                   text_align: CENTER
                   grid_cell_row_pos: 2
-                  grid_cell_column_pos: 1
+                  grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
               - label:
                   text: "--.-°C"
                   id: lbl_weather_forecast_tempap
-                  text_font: sans_34_bold
-                  text_color: 0xFFFFFF
+                  text_font: sans_20
+                  text_color: 0x30D158
                   text_align: LEFT
                   grid_cell_row_pos: 2
-                  grid_cell_column_pos: 2
+                  grid_cell_column_pos: 1
                   grid_cell_x_align: START
                   grid_cell_y_align: CENTER
 
               - label:
-                  text: "\U000F10C9"
-                  text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text: "\U000F0045"
+                  text_font: icons_26
+                  text_color: 0x64D2FF
                   text_align: CENTER
-                  grid_cell_row_pos: 2
-                  grid_cell_column_pos: 3
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
               - label:
                   text: "--.-°C"
                   id: lbl_weather_forecast_templo
-                  text_font: sans_34_bold
-                  text_color: 0xFFFFFF
+                  text_font: sans_20
+                  text_color: 0x64D2FF
                   text_align: LEFT
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 1
+                  grid_cell_x_align: START
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--:00"
+                  id: lbl_front_h1_time
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 0
+                  grid_cell_column_pos: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--:00"
+                  id: lbl_front_h2_time
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 0
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--:00"
+                  id: lbl_front_h3_time
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 0
+                  grid_cell_column_pos: 4
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--:00"
+                  id: lbl_front_h4_time
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 0
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "\U000F14E4"
+                  id: lbl_front_h1_icon
+                  text_font: icons_40
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "\U000F14E4"
+                  id: lbl_front_h2_icon
+                  text_font: icons_40
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "\U000F14E4"
+                  id: lbl_front_h3_icon
+                  text_font: icons_40
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 4
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "\U000F14E4"
+                  id: lbl_front_h4_icon
+                  text_font: icons_40
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--°"
+                  id: lbl_front_h1_temp
+                  text_font: sans_26_bold
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--°"
+                  id: lbl_front_h2_temp
+                  text_font: sans_26_bold
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--°"
+                  id: lbl_front_h3_temp
+                  text_font: sans_26_bold
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
                   grid_cell_row_pos: 2
                   grid_cell_column_pos: 4
-                  grid_cell_x_align: START
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--°"
+                  id: lbl_front_h4_temp
+                  text_font: sans_26_bold
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--%"
+                  id: lbl_front_h1_precip
+                  text_font: sans_20
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--%"
+                  id: lbl_front_h2_precip
+                  text_font: sans_20
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--%"
+                  id: lbl_front_h3_precip
+                  text_font: sans_20
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 4
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--%"
+                  id: lbl_front_h4_precip
+                  text_font: sans_20
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--.-mm"
+                  id: lbl_front_h1_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_front_h2_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_front_h3_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 4
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_front_h4_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "\U000F010B"
+                  id: lbl_route_car
+                  text_font: icons_26
+                  text_color: 0x30D158
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 0
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "Do Dell: --m"
+                  id: lbl_route_dell
+                  text_font: sans_16
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 1
+                  grid_cell_column_span: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "|"
+                  id: lbl_route_separator
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "Do Tomra: --m"
+                  id: lbl_route_tomra
+                  text_font: sans_16
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 4
+                  grid_cell_column_span: 2
+                  grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
     - id: forecast_hourly
       widgets:
         - obj:
             align: CENTER
-            width: 524
-            height: 228
-            pad_all: 8
+            width: 536
+            height: 240
+            pad_all: 0
             bg_color: 0x000000
+            bg_opa: COVER
             border_width: 0
             border_color: 0x000000
             outline_width: 0
             scrollbar_mode: "off"
+            radius: 0
             layout:
-              pad_column: 0
+              pad_column: 4
               type: GRID
-              grid_rows: [FR(10), FR(12), FR(17), FR(33), FR(14), FR(14)]
-              grid_columns: [FR(20), FR(20), FR(20), FR(20), FR(20)]
+              grid_rows: [FR(8), FR(10), FR(14), FR(40), FR(14), FR(14)]
+              grid_columns: [FR(10), FR(10), FR(10), FR(10), FR(10), FR(10), FR(10), FR(10)]
             widgets:
               - label:
-                  text: "Dnes po hodinach"
+                  text: "Dnes po hodinách"
                   text_font: sans_20
                   text_color: 0xFFFFFF
                   text_align: CENTER
                   grid_cell_row_pos: 0
                   grid_cell_column_pos: 0
-                  grid_cell_column_span: 5
+                  grid_cell_column_span: 8
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -182,7 +427,7 @@ lvgl:
                   text: "--h"
                   id: lbl_h1_time
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0xAEAEB2
                   text_align: CENTER
                   grid_cell_row_pos: 1
                   grid_cell_column_pos: 0
@@ -202,12 +447,15 @@ lvgl:
 
               - bar:
                   id: bar_h1
-                  width: 36
-                  height: 56
-                  min_value: -20
-                  max_value: 40
-                  value: 15
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
                   radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
                   grid_cell_row_pos: 3
                   grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
@@ -217,7 +465,7 @@ lvgl:
                   text: "--%"
                   id: lbl_h1_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
                   grid_cell_row_pos: 4
                   grid_cell_column_pos: 0
@@ -228,7 +476,7 @@ lvgl:
                   text: "--h"
                   id: lbl_h2_time
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0xAEAEB2
                   text_align: CENTER
                   grid_cell_row_pos: 1
                   grid_cell_column_pos: 1
@@ -248,12 +496,15 @@ lvgl:
 
               - bar:
                   id: bar_h2
-                  width: 36
-                  height: 56
-                  min_value: -20
-                  max_value: 40
-                  value: 15
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
                   radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
                   grid_cell_row_pos: 3
                   grid_cell_column_pos: 1
                   grid_cell_x_align: CENTER
@@ -263,7 +514,7 @@ lvgl:
                   text: "--%"
                   id: lbl_h2_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
                   grid_cell_row_pos: 4
                   grid_cell_column_pos: 1
@@ -274,7 +525,7 @@ lvgl:
                   text: "--h"
                   id: lbl_h3_time
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0xAEAEB2
                   text_align: CENTER
                   grid_cell_row_pos: 1
                   grid_cell_column_pos: 2
@@ -294,12 +545,15 @@ lvgl:
 
               - bar:
                   id: bar_h3
-                  width: 36
-                  height: 56
-                  min_value: -20
-                  max_value: 40
-                  value: 15
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
                   radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
                   grid_cell_row_pos: 3
                   grid_cell_column_pos: 2
                   grid_cell_x_align: CENTER
@@ -309,7 +563,7 @@ lvgl:
                   text: "--%"
                   id: lbl_h3_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
                   grid_cell_row_pos: 4
                   grid_cell_column_pos: 2
@@ -320,7 +574,7 @@ lvgl:
                   text: "--h"
                   id: lbl_h4_time
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0xAEAEB2
                   text_align: CENTER
                   grid_cell_row_pos: 1
                   grid_cell_column_pos: 3
@@ -340,12 +594,15 @@ lvgl:
 
               - bar:
                   id: bar_h4
-                  width: 36
-                  height: 56
-                  min_value: -20
-                  max_value: 40
-                  value: 15
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
                   radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
                   grid_cell_row_pos: 3
                   grid_cell_column_pos: 3
                   grid_cell_x_align: CENTER
@@ -355,7 +612,7 @@ lvgl:
                   text: "--%"
                   id: lbl_h4_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
                   grid_cell_row_pos: 4
                   grid_cell_column_pos: 3
@@ -366,7 +623,7 @@ lvgl:
                   text: "--h"
                   id: lbl_h5_time
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0xAEAEB2
                   text_align: CENTER
                   grid_cell_row_pos: 1
                   grid_cell_column_pos: 4
@@ -386,12 +643,15 @@ lvgl:
 
               - bar:
                   id: bar_h5
-                  width: 36
-                  height: 56
-                  min_value: -20
-                  max_value: 40
-                  value: 15
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
                   radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
                   grid_cell_row_pos: 3
                   grid_cell_column_pos: 4
                   grid_cell_x_align: CENTER
@@ -401,10 +661,238 @@ lvgl:
                   text: "--%"
                   id: lbl_h5_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
                   grid_cell_row_pos: 4
                   grid_cell_column_pos: 4
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--h"
+                  id: lbl_h6_time
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--°"
+                  id: lbl_h6_temp
+                  text_font: sans_26_bold
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - bar:
+                  id: bar_h6
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
+                  radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--%"
+                  id: lbl_h6_precip
+                  text_font: sans_20
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--h"
+                  id: lbl_h7_time
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 6
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--°"
+                  id: lbl_h7_temp
+                  text_font: sans_26_bold
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 6
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - bar:
+                  id: bar_h7
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
+                  radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 6
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--%"
+                  id: lbl_h7_precip
+                  text_font: sans_20
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 6
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--h"
+                  id: lbl_h8_time
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 7
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--°"
+                  id: lbl_h8_temp
+                  text_font: sans_26_bold
+                  text_color: 0xFFFFFF
+                  text_align: CENTER
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 7
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - bar:
+                  id: bar_h8
+                  width: 44
+                  height: 96
+                  min_value: 0
+                  max_value: 100
+                  value: 50
+                  radius: 0
+                  indicator:
+                    radius: 0
+                    bg_color: 0x64D2FF
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 7
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--%"
+                  id: lbl_h8_precip
+                  text_font: sans_20
+                  text_color: 0x64D2FF
+                  text_align: CENTER
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 7
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h1_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 0
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h2_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 1
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h3_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h4_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h5_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 4
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h6_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h7_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 6
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_h8_amount
+                  text_font: sans_16
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 7
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -412,28 +900,30 @@ lvgl:
       widgets:
         - obj:
             align: CENTER
-            width: 524
-            height: 228
-            pad_all: 8
+            width: 536
+            height: 240
+            pad_all: 0
             bg_color: 0x000000
+            bg_opa: COVER
             border_width: 0
             border_color: 0x000000
             outline_width: 0
             scrollbar_mode: "off"
+            radius: 0
             layout:
-              pad_column: 0
+              pad_column: 4
               type: GRID
-              grid_rows: [FR(14), FR(29), FR(29), FR(28)]
-              grid_columns: [FR(12), FR(11), FR(15), FR(12), FR(12), FR(11), FR(15), FR(12)]
+              grid_rows: [FR(14), FR(16), FR(20), FR(18), FR(16), FR(16)]
+              grid_columns: [FR(1), FR(1), FR(1), FR(1), FR(1), FR(1)]
             widgets:
               - label:
-                  text: "Predpoved"
+                  text: "Predpoveď"
                   text_font: sans_26_bold
                   text_color: 0xFFFFFF
                   text_align: CENTER
                   grid_cell_row_pos: 0
                   grid_cell_column_pos: 0
-                  grid_cell_column_span: 8
+                  grid_cell_column_span: 6
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -441,7 +931,7 @@ lvgl:
                   text: "--"
                   id: lbl_fc1_day
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0xAEAEB2
                   grid_cell_row_pos: 1
                   grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
@@ -451,10 +941,10 @@ lvgl:
                   text: "\U000F14E4"
                   id: lbl_fc1_icon
                   text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text_color: 0xFFD60A
                   text_align: CENTER
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 1
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -464,8 +954,8 @@ lvgl:
                   text_font: sans_20
                   text_color: 0xFFFFFF
                   text_align: CENTER
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 2
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -473,10 +963,10 @@ lvgl:
                   text: "--%"
                   id: lbl_fc1_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 3
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 0
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -484,9 +974,9 @@ lvgl:
                   text: "--"
                   id: lbl_fc4_day
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0xAEAEB2
                   grid_cell_row_pos: 1
-                  grid_cell_column_pos: 4
+                  grid_cell_column_pos: 3
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -494,10 +984,10 @@ lvgl:
                   text: "\U000F14E4"
                   id: lbl_fc4_icon
                   text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text_color: 0xFFD60A
                   text_align: CENTER
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 5
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 3
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -507,8 +997,8 @@ lvgl:
                   text_font: sans_20
                   text_color: 0xFFFFFF
                   text_align: CENTER
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 6
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 3
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -516,10 +1006,10 @@ lvgl:
                   text: "--%"
                   id: lbl_fc4_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
-                  grid_cell_row_pos: 1
-                  grid_cell_column_pos: 7
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 3
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -527,9 +1017,9 @@ lvgl:
                   text: "--"
                   id: lbl_fc2_day
                   text_font: sans_20
-                  text_color: 0xFFFFFF
-                  grid_cell_row_pos: 2
-                  grid_cell_column_pos: 0
+                  text_color: 0xAEAEB2
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 1
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -537,7 +1027,7 @@ lvgl:
                   text: "\U000F14E4"
                   id: lbl_fc2_icon
                   text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text_color: 0xFFD60A
                   text_align: CENTER
                   grid_cell_row_pos: 2
                   grid_cell_column_pos: 1
@@ -550,8 +1040,8 @@ lvgl:
                   text_font: sans_20
                   text_color: 0xFFFFFF
                   text_align: CENTER
-                  grid_cell_row_pos: 2
-                  grid_cell_column_pos: 2
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 1
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -559,10 +1049,10 @@ lvgl:
                   text: "--%"
                   id: lbl_fc2_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
-                  grid_cell_row_pos: 2
-                  grid_cell_column_pos: 3
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 1
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -570,8 +1060,8 @@ lvgl:
                   text: "--"
                   id: lbl_fc5_day
                   text_font: sans_20
-                  text_color: 0xFFFFFF
-                  grid_cell_row_pos: 2
+                  text_color: 0xAEAEB2
+                  grid_cell_row_pos: 1
                   grid_cell_column_pos: 4
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
@@ -580,10 +1070,10 @@ lvgl:
                   text: "\U000F14E4"
                   id: lbl_fc5_icon
                   text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text_color: 0xFFD60A
                   text_align: CENTER
                   grid_cell_row_pos: 2
-                  grid_cell_column_pos: 5
+                  grid_cell_column_pos: 4
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -593,8 +1083,8 @@ lvgl:
                   text_font: sans_20
                   text_color: 0xFFFFFF
                   text_align: CENTER
-                  grid_cell_row_pos: 2
-                  grid_cell_column_pos: 6
+                  grid_cell_row_pos: 3
+                  grid_cell_column_pos: 4
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -602,10 +1092,10 @@ lvgl:
                   text: "--%"
                   id: lbl_fc5_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
-                  grid_cell_row_pos: 2
-                  grid_cell_column_pos: 7
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 4
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -613,9 +1103,9 @@ lvgl:
                   text: "--"
                   id: lbl_fc3_day
                   text_font: sans_20
-                  text_color: 0xFFFFFF
-                  grid_cell_row_pos: 3
-                  grid_cell_column_pos: 0
+                  text_color: 0xAEAEB2
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 2
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -623,10 +1113,10 @@ lvgl:
                   text: "\U000F14E4"
                   id: lbl_fc3_icon
                   text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text_color: 0xFFD60A
                   text_align: CENTER
-                  grid_cell_row_pos: 3
-                  grid_cell_column_pos: 1
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 2
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -645,10 +1135,10 @@ lvgl:
                   text: "--%"
                   id: lbl_fc3_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
-                  grid_cell_row_pos: 3
-                  grid_cell_column_pos: 3
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 2
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -656,9 +1146,10 @@ lvgl:
                   text: "--"
                   id: lbl_fc6_day
                   text_font: sans_20
-                  text_color: 0xFFFFFF
-                  grid_cell_row_pos: 3
-                  grid_cell_column_pos: 4
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 5
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -666,9 +1157,9 @@ lvgl:
                   text: "\U000F14E4"
                   id: lbl_fc6_icon
                   text_font: icons_40
-                  text_color: 0xFFFFFF
+                  text_color: 0xFFD60A
                   text_align: CENTER
-                  grid_cell_row_pos: 3
+                  grid_cell_row_pos: 2
                   grid_cell_column_pos: 5
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
@@ -680,7 +1171,7 @@ lvgl:
                   text_color: 0xFFFFFF
                   text_align: CENTER
                   grid_cell_row_pos: 3
-                  grid_cell_column_pos: 6
+                  grid_cell_column_pos: 5
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -688,10 +1179,71 @@ lvgl:
                   text: "--%"
                   id: lbl_fc6_precip
                   text_font: sans_20
-                  text_color: 0xFFFFFF
+                  text_color: 0x64D2FF
                   text_align: CENTER
-                  grid_cell_row_pos: 3
-                  grid_cell_column_pos: 7
+                  grid_cell_row_pos: 4
+                  grid_cell_column_pos: 5
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+
+              - label:
+                  text: "--.-mm"
+                  id: lbl_fc1_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 0
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_fc2_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 1
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_fc3_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 2
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_fc4_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 3
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_fc5_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 4
+                  grid_cell_x_align: CENTER
+                  grid_cell_y_align: CENTER
+              - label:
+                  text: "--.-mm"
+                  id: lbl_fc6_amount
+                  text_font: sans_20
+                  text_color: 0xAEAEB2
+                  text_align: CENTER
+                  grid_cell_row_pos: 5
+                  grid_cell_column_pos: 5
                   grid_cell_x_align: CENTER
                   grid_cell_y_align: CENTER
 
@@ -700,6 +1252,18 @@ text:
     name: fr_cond_icon
     widget: lbl_weather_forecast_condition_icon
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_weather_forecast_condition_icon), icon_color, LV_PART_MAIN);
   - platform: lvgl
     name: fr_cond_name
     widget: lbl_weather_forecast_condition_name
@@ -708,17 +1272,257 @@ text:
     name: fr_tempap
     widget: lbl_weather_forecast_tempap
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_weather_forecast_tempap), color, LV_PART_MAIN);
   - platform: lvgl
     name: fr_temphi
     widget: lbl_weather_forecast_temphi
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_weather_forecast_temphi), color, LV_PART_MAIN);
   - platform: lvgl
     name: fr_templo
     widget: lbl_weather_forecast_templo
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_weather_forecast_templo), color, LV_PART_MAIN);
   - platform: lvgl
     name: wd_out_now
     widget: lbl_weather_outdnoor_now
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_weather_outdnoor_now), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: route_dell
+    widget: lbl_route_dell
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const char *p = x.c_str();
+            while (*p && (*p < '0' || *p > '9')) ++p;
+            const int minutes = *p ? atoi(p) : -1;
+            const lv_color_t color = minutes < 0 ? lv_color_hex(0xAEAEB2) : minutes < 30 ? lv_color_hex(0x30D158) : minutes <= 40 ? lv_color_hex(0xFF9F0A) : lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_route_dell), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: route_tomra
+    widget: lbl_route_tomra
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const char *p = x.c_str();
+            while (*p && (*p < '0' || *p > '9')) ++p;
+            const int minutes = *p ? atoi(p) : -1;
+            const lv_color_t color = minutes < 0 ? lv_color_hex(0xAEAEB2) : minutes < 30 ? lv_color_hex(0x30D158) : minutes <= 40 ? lv_color_hex(0xFF9F0A) : lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_route_tomra), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h1_time
+    widget: lbl_front_h1_time
+    mode: text
+  - platform: lvgl
+    name: hourly1_icon
+    widget: lbl_front_h1_icon
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_front_h1_icon), icon_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h1_temp
+    widget: lbl_front_h1_temp
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_front_h1_temp), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h1_precip
+    widget: lbl_front_h1_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_front_h1_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h1_amount
+    widget: lbl_front_h1_amount
+    mode: text
+  - platform: lvgl
+    name: front_h2_time
+    widget: lbl_front_h2_time
+    mode: text
+  - platform: lvgl
+    name: hourly2_icon
+    widget: lbl_front_h2_icon
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_front_h2_icon), icon_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h2_temp
+    widget: lbl_front_h2_temp
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_front_h2_temp), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h2_precip
+    widget: lbl_front_h2_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_front_h2_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h2_amount
+    widget: lbl_front_h2_amount
+    mode: text
+  - platform: lvgl
+    name: front_h3_time
+    widget: lbl_front_h3_time
+    mode: text
+  - platform: lvgl
+    name: hourly3_icon
+    widget: lbl_front_h3_icon
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_front_h3_icon), icon_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h3_temp
+    widget: lbl_front_h3_temp
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_front_h3_temp), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h3_precip
+    widget: lbl_front_h3_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_front_h3_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h3_amount
+    widget: lbl_front_h3_amount
+    mode: text
+  - platform: lvgl
+    name: front_h4_time
+    widget: lbl_front_h4_time
+    mode: text
+  - platform: lvgl
+    name: hourly4_icon
+    widget: lbl_front_h4_icon
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_front_h4_icon), icon_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h4_temp
+    widget: lbl_front_h4_temp
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_front_h4_temp), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h4_precip
+    widget: lbl_front_h4_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_front_h4_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: front_h4_amount
+    widget: lbl_front_h4_amount
     mode: text
   - platform: lvgl
     name: fc1_day
@@ -728,14 +1532,42 @@ text:
     name: fc1_icon
     widget: lbl_fc1_icon
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_fc1_icon), icon_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc1_temp
     widget: lbl_fc1_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_fc1_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: fc1_precip
     widget: lbl_fc1_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_fc1_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc2_day
     widget: lbl_fc2_day
@@ -744,14 +1576,42 @@ text:
     name: fc2_icon
     widget: lbl_fc2_icon
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_fc2_icon), icon_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc2_temp
     widget: lbl_fc2_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_fc2_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: fc2_precip
     widget: lbl_fc2_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_fc2_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc3_day
     widget: lbl_fc3_day
@@ -760,14 +1620,42 @@ text:
     name: fc3_icon
     widget: lbl_fc3_icon
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_fc3_icon), icon_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc3_temp
     widget: lbl_fc3_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_fc3_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: fc3_precip
     widget: lbl_fc3_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_fc3_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc4_day
     widget: lbl_fc4_day
@@ -776,14 +1664,42 @@ text:
     name: fc4_icon
     widget: lbl_fc4_icon
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_fc4_icon), icon_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc4_temp
     widget: lbl_fc4_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_fc4_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: fc4_precip
     widget: lbl_fc4_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_fc4_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc5_day
     widget: lbl_fc5_day
@@ -792,14 +1708,42 @@ text:
     name: fc5_icon
     widget: lbl_fc5_icon
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_fc5_icon), icon_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc5_temp
     widget: lbl_fc5_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_fc5_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: fc5_precip
     widget: lbl_fc5_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_fc5_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc6_day
     widget: lbl_fc6_day
@@ -808,13 +1752,65 @@ text:
     name: fc6_icon
     widget: lbl_fc6_icon
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            lv_color_t icon_color = lv_color_hex(0x64D2FF);
+            if (x == "\U000F0594" || x == "\U000F0595" || x == "\U000F0599") {
+              icon_color = lv_color_hex(0xFFD60A);
+            } else if (x == "\U000F0593" || x == "\U000F0F2F") {
+              icon_color = lv_color_hex(0xFF9F0A);
+            } else if (x == "\U000F14E4") {
+              icon_color = lv_color_hex(0xAEAEB2);
+            }
+            lv_obj_set_style_text_color(id(lbl_fc6_icon), icon_color, LV_PART_MAIN);
   - platform: lvgl
     name: fc6_temp
     widget: lbl_fc6_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_fc6_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: fc6_precip
     widget: lbl_fc6_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_fc6_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: fc1_amount
+    widget: lbl_fc1_amount
+    mode: text
+  - platform: lvgl
+    name: fc2_amount
+    widget: lbl_fc2_amount
+    mode: text
+  - platform: lvgl
+    name: fc3_amount
+    widget: lbl_fc3_amount
+    mode: text
+  - platform: lvgl
+    name: fc4_amount
+    widget: lbl_fc4_amount
+    mode: text
+  - platform: lvgl
+    name: fc5_amount
+    widget: lbl_fc5_amount
+    mode: text
+  - platform: lvgl
+    name: fc6_amount
+    widget: lbl_fc6_amount
     mode: text
   - platform: lvgl
     name: h1_time
@@ -824,10 +1820,26 @@ text:
     name: h1_temp
     widget: lbl_h1_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h1_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: h1_precip
     widget: lbl_h1_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h1_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: h2_time
     widget: lbl_h2_time
@@ -836,10 +1848,26 @@ text:
     name: h2_temp
     widget: lbl_h2_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h2_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: h2_precip
     widget: lbl_h2_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h2_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: h3_time
     widget: lbl_h3_time
@@ -848,10 +1876,26 @@ text:
     name: h3_temp
     widget: lbl_h3_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h3_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: h3_precip
     widget: lbl_h3_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h3_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: h4_time
     widget: lbl_h4_time
@@ -860,10 +1904,26 @@ text:
     name: h4_temp
     widget: lbl_h4_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h4_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: h4_precip
     widget: lbl_h4_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h4_precip), value_color, LV_PART_MAIN);
   - platform: lvgl
     name: h5_time
     widget: lbl_h5_time
@@ -872,10 +1932,254 @@ text:
     name: h5_temp
     widget: lbl_h5_temp
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h5_temp), color, LV_PART_MAIN);
   - platform: lvgl
     name: h5_precip
     widget: lbl_h5_precip
     mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h5_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: h6_time
+    widget: lbl_h6_time
+    mode: text
+  - platform: lvgl
+    name: h6_temp
+    widget: lbl_h6_temp
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h6_temp), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: h6_precip
+    widget: lbl_h6_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h6_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: h7_time
+    widget: lbl_h7_time
+    mode: text
+  - platform: lvgl
+    name: h7_temp
+    widget: lbl_h7_temp
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h7_temp), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: h7_precip
+    widget: lbl_h7_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h7_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: h8_time
+    widget: lbl_h8_time
+    mode: text
+  - platform: lvgl
+    name: h8_temp
+    widget: lbl_h8_temp
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_text_color(id(lbl_h8_temp), color, LV_PART_MAIN);
+  - platform: lvgl
+    name: h8_precip
+    widget: lbl_h8_precip
+    mode: text
+    on_value:
+      then:
+        - lambda: |-
+            int chance = atoi(x.c_str());
+            lv_color_t value_color = lv_color_hex(0xFFFFFF);
+            if (chance > 50 && chance <= 60) value_color = lv_color_hex(0xA8D8FF);
+            else if (chance > 60 && chance <= 70) value_color = lv_color_hex(0xFFD60A);
+            else if (chance > 70 && chance <= 80) value_color = lv_color_hex(0xFF9F0A);
+            else if (chance > 80) value_color = lv_color_hex(0xFF453A);
+            lv_obj_set_style_text_color(id(lbl_h8_precip), value_color, LV_PART_MAIN);
+  - platform: lvgl
+    name: h1_amount
+    widget: lbl_h1_amount
+    mode: text
+  - platform: lvgl
+    name: h2_amount
+    widget: lbl_h2_amount
+    mode: text
+  - platform: lvgl
+    name: h3_amount
+    widget: lbl_h3_amount
+    mode: text
+  - platform: lvgl
+    name: h4_amount
+    widget: lbl_h4_amount
+    mode: text
+  - platform: lvgl
+    name: h5_amount
+    widget: lbl_h5_amount
+    mode: text
+  - platform: lvgl
+    name: h6_amount
+    widget: lbl_h6_amount
+    mode: text
+  - platform: lvgl
+    name: h7_amount
+    widget: lbl_h7_amount
+    mode: text
+  - platform: lvgl
+    name: h8_amount
+    widget: lbl_h8_amount
+    mode: text
+  - platform: template
+    name: Bar h1 source temperature
+    id: bar_h1_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h1), color, LV_PART_INDICATOR);
+  - platform: template
+    name: Bar h2 source temperature
+    id: bar_h2_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h2), color, LV_PART_INDICATOR);
+  - platform: template
+    name: Bar h3 source temperature
+    id: bar_h3_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h3), color, LV_PART_INDICATOR);
+  - platform: template
+    name: Bar h4 source temperature
+    id: bar_h4_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h4), color, LV_PART_INDICATOR);
+  - platform: template
+    name: Bar h5 source temperature
+    id: bar_h5_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h5), color, LV_PART_INDICATOR);
+  - platform: template
+    name: Bar h6 source temperature
+    id: bar_h6_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h6), color, LV_PART_INDICATOR);
+  - platform: template
+    name: Bar h7 source temperature
+    id: bar_h7_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h7), color, LV_PART_INDICATOR);
+  - platform: template
+    name: Bar h8 source temperature
+    id: bar_h8_source_temperature
+    optimistic: true
+    initial_value: "16"
+    max_length: 8
+    mode: text
+    entity_category: diagnostic
+    on_value:
+      then:
+        - lambda: |-
+            const float temp = atof(x.c_str());
+            const lv_color_t color = lv_color_hex(temp >= 20.0f ? 0xFF453A : temp >= 15.0f ? 0xFF9F0A : temp >= 5.0f ? 0x64D2FF : 0x0A84FF);
+            lv_obj_set_style_bg_color(id(bar_h8), color, LV_PART_INDICATOR);
 
 number:
   - platform: lvgl
@@ -893,11 +2197,20 @@ number:
   - platform: lvgl
     widget: bar_h5
     name: Bar h5
+  - platform: lvgl
+    widget: bar_h6
+    name: Bar h6
+  - platform: lvgl
+    widget: bar_h7
+    name: Bar h7
+  - platform: lvgl
+    widget: bar_h8
+    name: Bar h8
 
 font:
   - file: "fonts/materialdesignicons-webfont.ttf"
-    id: icons_100
-    size: 100
+    id: icons_80
+    size: 80
     bpp: 4
     glyphs: [
       "\U000F0594", # clear-night
@@ -940,9 +2253,24 @@ font:
       "\U000F14E4", # sunny-off
       "\U000F050F", # thermometer (now)
       "\U000F0004", # account (feels-like)
-      "\U000F10C2", # thermometer-high (max)
-      "\U000F10C9", # thermometer-low (min)
+      "\U000F005D", # arrow-up (max)
+      "\U000F0045", # arrow-down (min)
       ]
+  - file: "fonts/materialdesignicons-webfont.ttf"
+    id: icons_26
+    size: 26
+    bpp: 4
+    glyphs: [
+      "\U000F0004", # account/feels-like
+      "\U000F005D", # arrow-up/max
+      "\U000F0045", # arrow-down/min
+      "\U000F010B", # car
+      ]
+  - file: "fonts/DejaVuSans.ttf"
+    id: sans_16
+    size: 16
+    bpp: 4
+    glyphs: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "-", ":", "!", "?", " "]
   - file: "fonts/DejaVuSans.ttf"
     id: sans_20
     size: 20
@@ -953,7 +2281,9 @@ font:
       "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
       "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
       "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
-      "°", "%", ":", "/", ".", "-", "+", " ", "(", ")",
+      "°", "%", ":", "/", ".", "-", "+", " ", "(", ")", "|", "✓", "✗", "⚠",
+      "Á", "Ä", "Č", "Ď", "É", "Í", "Ľ", "Ĺ", "Ň", "Ó", "Ô", "Ŕ", "Š", "Ť", "Ú", "Ý", "Ž",
+      "á", "ä", "č", "ď", "é", "í", "ľ", "ĺ", "ň", "ó", "ô", "ŕ", "š", "ť", "ú", "ý", "ž",
       ]
   - file: "fonts/DejaVuSans-Bold.ttf"
     id: sans_26_bold
@@ -966,6 +2296,8 @@ font:
       "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
       "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
       "°", "%", ":", "/", ".", "-", "+", " ", "(", ")",
+      "Á", "Ä", "Č", "Ď", "É", "Í", "Ľ", "Ĺ", "Ň", "Ó", "Ô", "Ŕ", "Š", "Ť", "Ú", "Ý", "Ž",
+      "á", "ä", "č", "ď", "é", "í", "ľ", "ĺ", "ň", "ó", "ô", "ŕ", "š", "ť", "ú", "ý", "ž",
       ]
   - file: "fonts/DejaVuSans-Bold.ttf"
     id: sans_34_bold
@@ -978,4 +2310,6 @@ font:
       "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
       "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
       "°", "%", ":", "/", ".", "-", "+", " ", "(", ")",
+      "Á", "Ä", "Č", "Ď", "É", "Í", "Ľ", "Ĺ", "Ň", "Ó", "Ô", "Ŕ", "Š", "Ť", "Ú", "Ý", "Ž",
+      "á", "ä", "č", "ď", "é", "í", "ľ", "ĺ", "ň", "ó", "ô", "ŕ", "š", "ť", "ú", "ý", "ž",
       ]
