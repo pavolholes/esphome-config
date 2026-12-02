@@ -3,8 +3,10 @@ substitutions:
   friendly_name: Letna Kuchyna Merac Zrazok
   room: Letna Kuchyna
   project_name: pavolholes.${friendly_name}
-  project_version: "0.4"
+  project_version: "0.5"
   device_type: ESP8266 D1mini
+  comment_ds18b20: "ds18b20 v0.3"
+  ds18b20_1wire_pin: GPIO14
   i2c_sda: D2
   i2c_scl: D1
 
@@ -25,9 +27,18 @@ binary_sensor:
       inverted: true
       mode: INPUT_PULLUP
 
+one_wire:
+  - platform: gpio
+    pin: ${ds18b20_1wire_pin}
+
 # Rain-gauge history (2026-11-30): pulse counting and daily accumulation moved
 # to ESPHome while keeping the D7 contact entity and 0.30303 mm/tip calibration.
 sensor:
+  - platform: dallas_temp
+    name: "Vonkajsia Teplota"
+    index: 0
+    update_interval: 60s
+
   - platform: pulse_counter
     name: "Rainfall Intensity"
     id: rain_intensity
